@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-charcoal text-cream m-0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-charcoal-50;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold-400 rounded-full;
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      theme('colors.charcoal.50') 25%,
+      theme('colors.charcoal.100') 50%,
+      theme('colors.charcoal.50') 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-charcoal font-body font-medium px-4 py-2 rounded-lg
+      hover:bg-gold-200 transition-colors duration-200 text-sm;
+  }
+
+  .btn-outline {
+    @apply border border-gold text-gold font-body font-medium px-4 py-2 rounded-lg
+      hover:bg-gold/10 transition-colors duration-200 text-sm;
+  }
+
+  .card-hover {
+    @apply transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40;
+  }
+}
